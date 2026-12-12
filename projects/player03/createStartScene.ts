@@ -37,7 +37,7 @@ function createGround(scene: Scene) {
   );
 // Create a static box shape.
   let groundAggregate = new PhysicsAggregate(ground, PhysicsShapeType.BOX, { mass: 0 }, scene);
-  return ground;
+  return groundAggregate;
 }
 
 function createArcRotateCamera(scene: Scene) {
