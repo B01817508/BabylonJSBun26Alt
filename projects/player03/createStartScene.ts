@@ -1,5 +1,6 @@
 //import "@babylonjs/core/Debug/debugLayer";
 //import "@babylonjs/inspector";
+import "@babylonjs/loaders/glTF/2.0";
 import { getHavok } from "./havok";
 import {
   Scene,
@@ -21,6 +22,7 @@ import {
 } from "@babylonjs/core";
 
 
+
 function createLight(scene: Scene) {
   const light = new HemisphericLight("light", new Vector3(0, 1, 0), scene);
   light.intensity = 0.7;
@@ -33,10 +35,9 @@ function createGround(scene: Scene) {
     { width: 16, height: 16 },
     scene
   );
-  
-    // Create a static box shape.
+// Create a static box shape.
   let groundAggregate = new PhysicsAggregate(ground, PhysicsShapeType.BOX, { mass: 0 }, scene);
-  return groundAggregate;
+  return ground;
 }
 
 function createArcRotateCamera(scene: Scene) {
@@ -196,7 +197,6 @@ export default async function createStartScene(engine: Engine) {
   }
 
   let that: SceneData = { scene: new Scene(engine) };
-
 
   const hk = await getHavok();
   that.scene.enablePhysics(new Vector3(0, -9.81, 0), new HavokPlugin(true, hk));
